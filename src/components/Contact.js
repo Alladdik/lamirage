@@ -1,64 +1,106 @@
 import React, { useState } from 'react';
-import { FaInstagram, FaPhone, FaTelegram } from 'react-icons/fa';
-import { FiCopy } from 'react-icons/fi';
+import {
+  PiInstagramLogo,
+  PiTelegramLogo,
+  PiPhone,
+  PiCopy,
+  PiCheck,
+  PiArrowUpRight,
+} from 'react-icons/pi';
 import './Contact.scss';
 
 const Contact = () => {
-  const [copyMessage, setCopyMessage] = useState('');
+  const [copied, setCopied] = useState(false);
 
-  const copyToClipboard = (text, message) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopyMessage(message);
-      setTimeout(() => setCopyMessage(''), 2500);
-    });
+  const copyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText('+380661317566');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard failures
+    }
   };
 
   return (
-    <>
-      {copyMessage && <div className="contact-copy-notification">{copyMessage}</div>}
-      <div className="contact-page-container">
-        <div className="contact-card-wrapper">
-          <h1 className="contact-main-title">Зв'яжіться зі мною</h1>
-          <p className="contact-main-subtitle">Оберіть зручний для вас спосіб зв'язку</p>
-          <div className="contact-items-grid">
+    <main className="lm-contact-page lm-shell">
+      <div className="lm-contact-wrap">
+        <span className="lm-kicker">ПРЯМИЙ ЗВ'ЯЗОК</span>
+        <h1>Зв'яжіться зі мною</h1>
+        <p className="lm-contact-lead">
+          Оберіть зручний для вас спосіб зв'язку для запису на консультацію, сесію або уточнення деталей курсу.
+        </p>
 
-            <a href="https://www.instagram.com/lamirage_studio/" target="_blank" rel="noopener noreferrer" className="contact-item-bubble instagram">
-              <FaInstagram className="contact-icon" />
-              <div className="contact-text-content">
-                <strong>Instagram</strong>
-                <span>Робочий профіль</span>
-              </div>
-            </a>
-
-            <a href="https://www.instagram.com/myroslavarudenko/" target="_blank" rel="noopener noreferrer" className="contact-item-bubble instagram-personal">
-              <FaInstagram className="contact-icon" />
-              <div className="contact-text-content">
-                <strong>Instagram</strong>
-                <span>Особистий блог</span>
-              </div>
-            </a>
-
-            <a href="https://t.me/myroslavarudenko" target="_blank" rel="noopener noreferrer" className="contact-item-bubble telegram">
-              <FaTelegram className="contact-icon" />
-              <div className="contact-text-content">
-                <strong>Telegram</strong>
-                <span>Написати повідомлення</span>
-              </div>
-            </a>
-
-            <div className="contact-item-bubble phone" onClick={() => copyToClipboard('+380661317566', 'Номер телефону скопійовано!')}>
-              <FaPhone className="contact-icon" />
-              <div className="contact-text-content">
-                <strong>+380 66 131 75 66</strong>
-                <span>Натисніть, щоб скопіювати</span>
-              </div>
-              <FiCopy className="contact-copy-icon" />
+        <div className="lm-contact-grid">
+          <a
+            href="https://www.instagram.com/lamirage_studio/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lm-contact-card"
+          >
+            <span className="lm-contact-icon">
+              <PiInstagramLogo size={22} />
+            </span>
+            <div className="lm-contact-meta">
+              <strong>Instagram</strong>
+              <span>Робочий профіль студії</span>
             </div>
-            
-          </div>
+            <PiArrowUpRight size={18} className="lm-contact-arrow" />
+          </a>
+
+          <a
+            href="https://www.instagram.com/myroslavarudenko/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lm-contact-card"
+          >
+            <span className="lm-contact-icon">
+              <PiInstagramLogo size={22} />
+            </span>
+            <div className="lm-contact-meta">
+              <strong>Instagram</strong>
+              <span>Особистий блог Мирослави</span>
+            </div>
+            <PiArrowUpRight size={18} className="lm-contact-arrow" />
+          </a>
+
+          <a
+            href="https://t.me/myroslavarudenko"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lm-contact-card"
+          >
+            <span className="lm-contact-icon">
+              <PiTelegramLogo size={22} />
+            </span>
+            <div className="lm-contact-meta">
+              <strong>Telegram</strong>
+              <span>Написати повідомлення напряму</span>
+            </div>
+            <PiArrowUpRight size={18} className="lm-contact-arrow" />
+          </a>
+
+          <button
+            type="button"
+            className="lm-contact-card lm-contact-card--btn"
+            onClick={copyPhone}
+          >
+            <span className="lm-contact-icon">
+              <PiPhone size={22} />
+            </span>
+            <div className="lm-contact-meta">
+              <strong>+380 66 131 75 66</strong>
+              <span>{copied ? 'Номер скопійовано!' : 'Натисніть, щоб скопіювати'}</span>
+            </div>
+            {copied ? (
+              <PiCheck size={18} className="lm-contact-copied" />
+            ) : (
+              <PiCopy size={18} className="lm-contact-arrow" />
+            )}
+          </button>
         </div>
       </div>
-    </>
+    </main>
   );
 };
 

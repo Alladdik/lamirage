@@ -1,66 +1,92 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { PiList, PiX } from 'react-icons/pi';
 import './Navbar.scss';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
+  const { pathname } = useLocation();
 
-  // Закриваємо меню при кліку на посилання
-  const handleLinkClick = () => {
-    setIsMenuOpen(false);
-  };
-  
-  // Додаємо тінь до Navbar при скролі
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    setIsMenuOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  const navItems = [
+    { to: '/', label: 'Головна' },
+    { to: '/massages', label: 'Тренажери' },
+    { to: '/yoni-massage', label: 'Йоні Масаж' },
+    { to: '/courses', label: 'Курси' },
+  ];
 
   return (
-    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="navbar-container">
-        <Link to="/" className="navbar-logo" onClick={handleLinkClick}>
-          <img src="/logo.PNG" alt="La Mirage Studio Logo" />
+    <header className="lm-header">
+      <nav className="lm-navbar lm-shell" aria-label="Головна навігація">
+        <Link to="/" className="lm-brand">
+          <img
+            src="/logo-opt.png"
+            alt="LaMirage Studio"
+            width={38}
+            height={38}
+            decoding="async"
+          />
+          <span>LaMirage</span>
         </Link>
 
-        <div className="menu-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? '✕' : '☰'}
-        </div>
-
-        <ul className={isMenuOpen ? 'nav-menu active' : 'nav-menu'}>
-          <li className="nav-item">
-            <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`} onClick={handleLinkClick}>
-              Головна
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/massages" className={`nav-link ${location.pathname === '/massages' ? 'active' : ''}`} onClick={handleLinkClick}>
-              Тренажери
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/yoni-massage" className={`nav-link ${location.pathname === '/yoni-massage' ? 'active' : ''}`} onClick={handleLinkClick}>
-                Йоні Масаж
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/courses" className={`nav-link ${location.pathname === '/courses' ? 'active' : ''}`} onClick={handleLinkClick}>
-              Курси
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link to="/contact" className={`nav-link contact-button ${location.pathname === '/contact' ? 'active' : ''}`} onClick={handleLinkClick}>
+        <ul className="lm-nav-list">
+          {navItems.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                className={`lm-nav-link ${pathname === item.to ? 'active' : ''}`}
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/contact"
+              className={`lm-nav-cta ${pathname === '/contact' ? 'active' : ''}`}
+            >
               Контакти
             </Link>
           </li>
         </ul>
-      </div>
-    </nav>
+
+        <button
+          type="button"
+          className="lm-menu-toggle"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-expanded={isMenuOpen}
+          aria-label="Меню навігації"
+        >
+          {isMenuOpen ? <PiX size={22} /> : <PiList size={22} />}
+        </button>
+      </nav>
+
+      {isMenuOpen && (
+        <div className="lm-mobile-menu">
+          {navItems.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`lm-mobile-link ${pathname === item.to ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            to="/contact"
+            className="lm-mobile-cta"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Контакти
+          </Link>
+        </div>
+      )}
+    </header>
   );
 };
 

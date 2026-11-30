@@ -1,93 +1,113 @@
 import React, { useState } from 'react';
-import { ChevronDown, Heart, Shield, Sun, Droplets, GitCommit } from 'lucide-react';
+import {
+  PiCaretDown,
+  PiHeart,
+  PiSunDim,
+  PiDrop,
+  PiShieldCheck,
+} from 'react-icons/pi';
 import './YoniMassage.scss';
+
+const ACCORDION_DATA = [
+  {
+    id: 'what',
+    icon: PiHeart,
+    title: 'Що таке Йоні Масаж?',
+    paragraphs: [
+      "Йоні (Yoni) це санскритське слово, що з любов'ю та повагою означає жіноче начало. Його перекладають як «священний простір» або «джерело життя». Це центр жіночої енергії, інтуїції та творчості.",
+      "Йоні масаж це глибока, чуттєва та терапевтична практика, що поєднує ніжний дотик, дихання та свідому увагу. Його мета не лише фізичне задоволення, а й зцілення емоційних блоків, звільнення від стресу та пробудження вашої природної сексуальної енергії.",
+    ],
+  },
+  {
+    id: 'benefits',
+    icon: PiSunDim,
+    title: 'Які переваги я отримаю?',
+    paragraphs: [
+      'Пробудження чуттєвості: повернення яскравих відчуттів та глибоке розуміння власного тіла.',
+      'Емоційне зцілення: звільнення від застарілої напруги, страхів та емоційних блоків, що зберігаються в тілі.',
+      "Зміцнення здоров'я: покращення кровообігу в органах малого тазу, що позитивно впливає на жіноче здоров'я.",
+      'Прийняття себе та гармонія у стосунках: глибше розуміння власної природи позитивно впливає на близькість із партнером.',
+    ],
+  },
+  {
+    id: 'expect',
+    icon: PiDrop,
+    title: 'Чого очікувати під час сеансу?',
+    paragraphs: [
+      'Сеанс проходить в атмосфері повної довіри, безпеки та конфіденційності. Усе починається з розмови, де ми обговорюємо ваші очікування та встановлюємо комфортні межі.',
+      'Процес включає розслаблюючий масаж усього тіла, щоб зняти напругу, і лише потім, з вашої повної згоди, майстер переходить до ніжної та шанобливої роботи із зоною йоні. Основна увага приділяється вашому диханню та відчуттям.',
+    ],
+  },
+  {
+    id: 'precautions',
+    icon: PiShieldCheck,
+    title: 'Безпека та протипоказання',
+    paragraphs: [
+      'Ваша безпека головний пріоритет. У роботі дотримано всіх необхідних стандартів стерильності та гігієни.',
+      'Протипоказання: менструація, вагітність, гострі запальні процеси органів малого тазу, інфекційні захворювання. За наявності сумнівів рекомендується попередня консультація.',
+    ],
+  },
+];
 
 const YoniMassage = () => {
   const [openAccordion, setOpenAccordion] = useState('what');
 
-  const toggleAccordion = (id) => {
-    setOpenAccordion(openAccordion === id ? null : id);
-  };
-
-  const accordionData = [
-    {
-      id: 'what',
-      icon: <Heart />,
-      title: 'Що таке Йоні Масаж?',
-      content: [
-        "Йоні (Yoni) — це санскритське слово, що з любов'ю та повагою означає жіночі геніталії. Його перекладають як «священний простір» або «джерело життя». Це не просто частина тіла, а центр жіночої енергії, інтуїції та творчості.",
-        "Йоні масаж — це глибока, чуттєва та терапевтична практика, що поєднує ніжний дотик, дихання та свідому увагу. Його мета — не лише фізичне задоволення, а й зцілення емоційних блоків, звільнення від стресу та пробудження вашої природної сексуальної енергії. Це подорож до самопізнання та прийняття свого тіла."
-      ]
-    },
-    {
-      id: 'benefits',
-      icon: <Sun />,
-      title: 'Які переваги я отримаю?',
-      content: [
-        "<strong>Пробудження чуттєвості:</strong> Поверніть яскраві фарби у своє сексуальне життя та відкрийте нові грані оргазму.",
-        "<strong>Емоційне зцілення:</strong> Звільніться від старих образ, страхів та негативного досвіду, що зберігаються в тілі.",
-        "<strong>Зміцнення здоров'я:</strong> Покращується кровообіг в органах малого тазу, що позитивно впливає на жіноче здоров'я.",
-        "<strong>Прийняття себе:</strong> Навчіться любити та приймати своє тіло таким, яке воно є, з усією його унікальною красою.",
-        "<strong>Гармонія у стосунках:</strong> Глибше розуміння своєї сексуальності позитивно впливає на близькість з партнером."
-      ]
-    },
-    {
-      id: 'expect',
-      icon: <Droplets />,
-      title: 'Чого очікувати під час сеансу?',
-      content: [
-        "Сеанс проходить в атмосфері повної довіри, безпеки та конфіденційності. Усе починається з розмови, де ми обговорюємо ваші очікування та встановлюємо межі.",
-        "Процес включає розслаблюючий масаж усього тіла, щоб зняти напругу, і лише потім, з вашої повної згоди, майстер переходить до ніжного та шанобливого масажу зони йоні. Основна увага приділяється вашому комфорту, диханню та відчуттям."
-      ]
-    },
-    {
-      id: 'precautions',
-      icon: <Shield />,
-      title: 'Безпека та протипоказання',
-      content: [
-        "Ваша безпека — мій головний пріоритет. Я маю всі необхідні сертифікати та дотримуюсь найвищих стандартів гігієни.",
-        "<strong>Протипоказання:</strong> менструація, вагітність, гострі запальні процеси органів малого тазу, інфекції, що передаються статевим шляхом. Якщо у вас є сумніви, краще проконсультуватися."
-      ]
-    }
-  ];
-
   return (
-    <div className="yoni-page-container">
-      <div className="yoni-hero">
-        <div className="yoni-hero-overlay"></div>
-        <div className="yoni-hero-content">
-          <h1 className="yoni-main-title">Мистецтво Йоні Масажу</h1>
-          <p className="yoni-subtitle">Шлях до пробудження жіночої енергії, чуттєвості та глибокого зцілення</p>
+    <main className="lm-yoni-page lm-shell">
+      <section className="lm-yoni-hero">
+        <div className="lm-yoni-hero-copy">
+          <span className="lm-kicker">ТАНТРИЧНА ТЕРАПІЯ ТА ВІДНОВЛЕННЯ</span>
+          <h1>Мистецтво Йоні Масажу</h1>
+          <p>
+            Шлях до пробудження жіночої енергії, чуттєвості та глибокого зцілення у просторі довіри та дбайливої уваги.
+          </p>
         </div>
-      </div>
 
-      <div className="yoni-content-wrapper">
-        <div className="yoni-intro-text">
-            <GitCommit className="intro-icon" />
-            <p>
-                Ця сторінка — ваш гід у світ тантричної практики, яка допомагає жінкам по-новому відкрити себе, своє тіло та свою неймовірну внутрішню силу. Дізнайтеся більше про те, як ця священна подорож може змінити ваше життя.
-            </p>
+        <div className="lm-yoni-hero-media">
+          <img
+            src="/background.jpg"
+            alt="Атмосфера студії LaMirage для тілесних практик"
+            width={1440}
+            height={900}
+            decoding="async"
+          />
         </div>
-        <div className="accordion-container">
-          {accordionData.map(item => (
-            <div key={item.id} className="accordion-item">
-              <button className="accordion-header" onClick={() => toggleAccordion(item.id)}>
-                <div className="header-icon">{item.icon}</div>
-                <span className="header-title">{item.title}</span>
-                <ChevronDown className={`chevron-icon ${openAccordion === item.id ? 'open' : ''}`} />
+      </section>
+
+      <section className="lm-yoni-accordion">
+        {ACCORDION_DATA.map((item) => {
+          const IconComp = item.icon;
+          const isOpen = openAccordion === item.id;
+          return (
+            <article key={item.id} className="lm-yoni-item">
+              <button
+                type="button"
+                className="lm-yoni-trigger"
+                aria-expanded={isOpen}
+                onClick={() => setOpenAccordion(isOpen ? null : item.id)}
+              >
+                <span className="lm-yoni-icon">
+                  <IconComp size={20} />
+                </span>
+                <span className="lm-yoni-title">{item.title}</span>
+                <PiCaretDown
+                  size={18}
+                  className={`lm-yoni-caret ${isOpen ? 'open' : ''}`}
+                />
               </button>
-              <div className={`accordion-content ${openAccordion === item.id ? 'open' : ''}`}>
-                <div className="content-inner">
-                  {item.content.map((p, index) => (
-                    <p key={index} dangerouslySetInnerHTML={{ __html: p }}></p>
+
+              {isOpen && (
+                <div className="lm-yoni-content">
+                  {item.paragraphs.map((text, idx) => (
+                    <p key={idx}>{text}</p>
                   ))}
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+              )}
+            </article>
+          );
+        })}
+      </section>
+    </main>
   );
 };
 

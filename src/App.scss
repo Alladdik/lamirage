@@ -1,57 +1,156 @@
-/* Глобальні змінні та стилі */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
-  --primary-color: #ff6600;
-  --primary-color-light: #ff8533;
-  --secondary-color: #ff3366;
-  
-  --dark-bg: #0A0A0A;
-  --dark-bg-secondary: #141414;
-  
-  --text-color: #f0f0f0;
-  --text-color-darker: #a0a0a0;
-  
-  --bubble-bg: rgba(30, 30, 30, 0.5);
-  --bubble-border: rgba(255, 255, 255, 0.1);
-  --bubble-shadow: rgba(0, 0, 0, 0.3);
-  
-  --font-main: 'Manrope', sans-serif;
+  --lm-bg: #110f10;
+  --lm-elevated: #191618;
+  --lm-surface: #201c1f;
+  --lm-surface-hover: #282327;
+  --lm-border: rgba(244, 239, 234, 0.1);
+  --lm-border-strong: rgba(244, 239, 234, 0.2);
+
+  --lm-text: #f4efea;
+  --lm-text-muted: #b5aba4;
+  --lm-text-subtle: #8b817a;
+
+  --lm-accent: #c46a5b;
+  --lm-accent-hover: #d17a6b;
+  --lm-accent-soft: rgba(196, 106, 91, 0.14);
+  --lm-accent-border: rgba(196, 106, 91, 0.35);
+
+  --lm-font-display: 'Cormorant Garamond', Georgia, serif;
+  --lm-font-sans: 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: var(--font-main);
-  background-color: var(--dark-bg);
-  color: var(--text-color);
-  overflow-x: hidden;
-}
-
-/* Плавний скрол */
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
-/* Стилізація скролбару */
+body {
+  font-family: var(--lm-font-sans);
+  background-color: var(--lm-bg);
+  color: var(--lm-text);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lm-accent);
+  outline-offset: 3px;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--dark-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--primary-color);
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-color-light);
+  background: var(--lm-bg);
 }
 
-.app-container {
-  padding-top: 80px; // Висота Navbar
+::-webkit-scrollbar-thumb {
+  background: var(--lm-border-strong);
+  border-radius: 9999px;
+}
+
+.lm-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 3.5vw, 2.5rem);
+}
+
+.lm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: var(--lm-accent);
+  color: #fffaf7;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms ease, background-color 180ms ease;
+
+  &:hover {
+    background: var(--lm-accent-hover);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.lm-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--lm-border-strong);
+  background: transparent;
+  color: var(--lm-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 140ms ease, background-color 180ms ease, border-color 180ms ease;
+
+  &:hover {
+    background: var(--lm-surface);
+    border-color: var(--lm-text-muted);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.route-fallback {
+  min-height: 60dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lm-text-muted);
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
 }
